@@ -103,10 +103,9 @@ values ('BN01', 'BS01', '2023-05-01', 'Viem Hong', 500.00),
         
 -- 5. Truy vấn nâng cao
 	-- Đếm số lượng bệnh nhân theo từng năm sinh. Hiển thị: DOB, SoLuong
-		select p.DOB, count(distinct p.PatientId) as SoLuong
-        from Patients p
-        join MedicalRecords m on p.PatientId = m.PatientId
-        group by p.PatientId;
+		select year(DOB), count(distinct PatientId) as SoLuong
+        from Patients
+		group by year(DOB);
         
 	-- Tính tổng doanh thu mà từng bác sĩ đã mang lại (Dựa trên bảng MedicalRecords, nhóm theo DoctorId).
 		select d.DoctorId, d.FullName, sum(m.Fee) as TongDoanhThu
@@ -119,7 +118,7 @@ values ('BN01', 'BS01', '2023-05-01', 'Viem Hong', 500.00),
         from Doctors d
         join MedicalRecords m on d.DoctorId = m.DoctorId
         group by d.DoctorId
-        having count(m.PatientId) >= 2;
+        having count(distinct m.PatientId) >= 2;
         
         
 
